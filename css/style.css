@@ -85,10 +85,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   gap: 10px;
   margin: 0 0 16px;
   color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
-.eyebrow::before { content: ""; width: 22px; height: 3px; background: var(--accent); }
+.eyebrow::before { content: ""; width: 28px; height: 4px; background: var(--accent); }
 .type-xl {
   font-size: clamp(32px, 4.4vw, 48px);
   line-height: 1.28;
