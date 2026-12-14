@@ -84,7 +84,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   align-items: center;
   gap: 10px;
   margin: 0 0 16px;
-  color: var(--accent);
+  color: var(--ink);
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.03em;
