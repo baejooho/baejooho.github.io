@@ -62,7 +62,7 @@
     el.textContent = states[pos];
     if (pos < states.length - 1) {
       pos++;
-      setTimeout(typeStep, 75);
+      setTimeout(typeStep, 120);
     } else {
       setTimeout(deleteStep, 1700);
     }
@@ -72,7 +72,7 @@
     if (pos > 0) {
       pos--;
       el.textContent = states[pos];
-      setTimeout(deleteStep, 38);
+      setTimeout(deleteStep, 60);
     } else {
       idx = (idx + 1) % phrases.length;
       setTimeout(run, 380);
