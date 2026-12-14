@@ -1,0 +1,139 @@
+/* 홈 타이핑: 문구를 자모 단위로 치고, 지우고, 다음 문구로 넘어가기를 반복 */
+(function () {
+  var el = document.querySelector(".typed");
+  if (!el) return;
+  var phrases = (el.getAttribute("data-phrases") || "").split("|").filter(Boolean);
+  if (!phrases.length) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = phrases[0];
+    var still = document.querySelector(".caret");
+    if (still) still.style.animation = "none";
+    return;
+  }
+
+  var CHO = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+  // 겹모음, 겹받침은 앞 글자만 먼저 친 상태를 거친다
+  var JUNG_FIRST = { 9: 8, 10: 8, 11: 8, 14: 13, 15: 13, 16: 13, 19: 18 };
+  var JONG_FIRST = { 3: 1, 5: 4, 6: 4, 9: 8, 10: 8, 11: 8, 12: 8, 13: 8, 14: 8, 15: 8, 18: 17 };
+
+  function compose(cho, jung, jong) {
+    return String.fromCharCode(0xAC00 + (cho * 21 + jung) * 28 + jong);
+  }
+
+  function buildStates(text) {
+    var states = [""];
+    for (var i = 0; i < text.length; i++) {
+      var base = text.slice(0, i);
+      var c = text.charAt(i);
+      var code = c.charCodeAt(0) - 0xAC00;
+      if (code < 0 || code > 11171) {
+        states.push(base + c);
+        continue;
+      }
+      var cho = Math.floor(code / 588);
+      var jung = Math.floor((code % 588) / 28);
+      var jong = code % 28;
+      states.push(base + CHO[cho]);
+      if (JUNG_FIRST[jung] !== undefined) states.push(base + compose(cho, JUNG_FIRST[jung], 0));
+      states.push(base + compose(cho, jung, 0));
+      if (jong) {
+        if (JONG_FIRST[jong] !== undefined) states.push(base + compose(cho, jung, JONG_FIRST[jong]));
+        states.push(base + c);
+      }
+    }
+    return states;
+  }
+
+  var heading = el.closest("h1");
+  function measure() {
+    if (!heading) return;
+    var keep = el.textContent;
+    var longest = phrases.reduce(function (a, b) { return b.length > a.length ? b : a; }, "");
+    heading.style.minHeight = "";
+    el.textContent = longest;
+    heading.style.minHeight = heading.offsetHeight + "px";
+    el.textContent = keep;
+  }
+
+  var idx = 0, states = [], pos = 0;
+
+  function typeStep() {
+    el.textContent = states[pos];
+    if (pos < states.length - 1) {
+      pos++;
+      setTimeout(typeStep, 75);
+    } else {
+      setTimeout(deleteStep, 1700);
+    }
+  }
+
+  function deleteStep() {
+    if (pos > 0) {
+      pos--;
+      el.textContent = states[pos];
+      setTimeout(deleteStep, 38);
+    } else {
+      idx = (idx + 1) % phrases.length;
+      setTimeout(run, 380);
+    }
+  }
+
+  function run() {
+    states = buildStates(phrases[idx]);
+    pos = 0;
+    typeStep();
+  }
+
+  function start() {
+    measure();
+    el.textContent = "";
+    var timer = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(timer);
+      timer = setTimeout(measure, 150);
+    });
+    setTimeout(run, 500);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(start);
+  } else {
+    start();
+  }
+})();
+
+/* 탭 (data-tabs 안에서 role=tab, data-state, data-panel로 연결) */
+(function () {
+  document.querySelectorAll("[data-tabs]").forEach(function (box) {
+    var tabs = box.querySelectorAll("[role='tab']");
+    var panels = box.querySelectorAll("[data-panel]");
+
+    function select(id) {
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute("data-state") === id;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-panel") !== id;
+      });
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        select(tab.getAttribute("data-state"));
+      });
+
+      tab.addEventListener("keydown", function (event) {
+        var next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        if (next === index) return;
+        event.preventDefault();
+        tabs[next].focus();
+        select(tabs[next].getAttribute("data-state"));
+      });
+    });
+  });
+})();
