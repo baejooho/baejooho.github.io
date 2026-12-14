@@ -103,6 +103,51 @@
   }
 })();
 
+/* 프로젝트 카드 모달, PDF 저장 */
+(function () {
+  var modal = document.querySelector("#project-modal");
+  var printBtn = document.querySelector("#save-pdf");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+  if (!modal) return;
+
+  var title = document.querySelector("#modal-title");
+  var body = modal.querySelector(".modal-body");
+  var panel = modal.querySelector(".modal-panel");
+  var lastFocus = null;
+
+  function openModal(card) {
+    var tpl = card.querySelector("template");
+    if (!tpl) return;
+    lastFocus = document.activeElement;
+    title.textContent = card.getAttribute("data-title") || "";
+    body.replaceChildren(tpl.content.cloneNode(true));
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    panel.focus();
+  }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.querySelectorAll("[data-modal]").forEach(function (card) {
+    card.addEventListener("click", function () { openModal(card); });
+  });
+
+  modal.addEventListener("click", function (event) {
+    if (event.target.closest("[data-close]")) closeModal();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeModal();
+  });
+})();
+
 /* 탭 (data-tabs 안에서 role=tab, data-state, data-panel로 연결) */
 (function () {
   document.querySelectorAll("[data-tabs]").forEach(function (box) {
