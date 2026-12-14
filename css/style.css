@@ -98,7 +98,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   margin: 0 0 18px;
   color: var(--ink);
 }
-.typed { color: var(--accent); }
+.typed { color: var(--accent); white-space: nowrap; }
 .caret {
   display: inline-block;
   width: 3px;
@@ -242,6 +242,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 @media (max-width: 800px) {
   .hero { padding-top: 40px; }
+  .type-xl { font-size: clamp(22px, 7vw, 30px); }
   .cap-grid, .card-grid, .who, .flow, .split, .say { grid-template-columns: 1fr; }
   .cap-grid li, .cap-grid li + li { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 0; }
   .cap-grid li:last-child { border-bottom: 0; }
