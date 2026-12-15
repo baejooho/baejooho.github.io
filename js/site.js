@@ -139,45 +139,7 @@
   var modal = document.querySelector("#project-modal");
   var printBtn = document.querySelector("#save-pdf");
   if (printBtn) {
-    printBtn.addEventListener("click", function () {
-      if (typeof html2pdf === "undefined") return;
-      var target = document.querySelector("main");
-      if (!target) return;
-
-      window.dispatchEvent(new Event("beforeprint"));
-      document.body.classList.add("is-pdf");
-      printBtn.disabled = true;
-
-      var opt = {
-        margin: [12, 12, 12, 12],
-        filename: "배주호_기술영업_포트폴리오.pdf",
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, logging: false },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-        pagebreak: { mode: ["css", "legacy"], avoid: [".project", "#about", "#skills"] }
-      };
-
-      html2pdf()
-        .set(opt)
-        .from(target)
-        .toPdf()
-        .get("pdf")
-        .then(function (pdf) {
-          pdf.setProperties({
-            title: "배주호 기술영업 포토폴리오",
-            subject: "IT 기술영업 포트폴리오",
-            author: "배주호",
-            creator: "배주호",
-            keywords: ""
-          });
-        })
-        .save()
-        .finally(function () {
-          document.body.classList.remove("is-pdf");
-          printBtn.disabled = false;
-          window.dispatchEvent(new Event("afterprint"));
-        });
-    });
+    printBtn.addEventListener("click", function () { window.print(); });
   }
   if (!modal) return;
 

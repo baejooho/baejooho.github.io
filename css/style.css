@@ -284,59 +284,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   a { text-decoration: none; }
 }
 
-body.is-pdf .top,
-body.is-pdf .hero-actions,
-body.is-pdf .modal,
-body.is-pdf .nav-pdf,
-body.is-pdf .caret,
-body.is-pdf .screen-only,
-body.is-pdf .site-footer { display: none !important; }
-body.is-pdf {
-  color: #000;
-  background: #fff;
-}
-body.is-pdf a { text-decoration: none; }
-body.is-pdf .typed { white-space: normal; }
-body.is-pdf .hero { padding: 0 0 8px; }
-body.is-pdf .eyebrow { margin-bottom: 8px; font-size: 16px; }
-body.is-pdf .type-xl { font-size: 24px; line-height: 1.22; margin-bottom: 8px; }
-body.is-pdf .type-sub { font-size: 12px; margin: 0; }
-body.is-pdf .cap-grid { margin-top: 10px; }
-body.is-pdf .cap-grid li { padding: 10px 12px 10px 0; }
-body.is-pdf .cap-grid strong { font-size: 15px; margin-bottom: 4px; }
-body.is-pdf .cap-no { margin-bottom: 4px; }
-body.is-pdf .section-head { margin-bottom: 12px; }
-body.is-pdf .section-head h2 { font-size: 24px; margin-bottom: 4px; }
-body.is-pdf .band { padding: 12px 0; }
-body.is-pdf .split { gap: 12px; }
-body.is-pdf .split h3 { margin-bottom: 6px; }
-body.is-pdf .split ul { margin: 0; padding-left: 18px; }
-body.is-pdf .split li { margin-bottom: 4px; }
-body.is-pdf .badges { margin: 0 0 10px; }
-body.is-pdf .card-grid { display: block; }
-body.is-pdf .project {
-  margin: 0 0 14px;
-  padding: 10px 0 12px;
-  border-top: 1px solid #cbd5e1;
-}
-body.is-pdf .project:first-child { border-top: 0; padding-top: 0; }
-body.is-pdf .project:last-child { margin-bottom: 0; padding-bottom: 0; }
-body.is-pdf .project > .card-detail { display: block !important; margin-top: 6px; }
-body.is-pdf .card-detail > p { display: none !important; }
-body.is-pdf .card {
-  min-height: 0;
-  border: 0;
-  padding: 0;
-  background: none;
-  cursor: default;
-  gap: 2px;
-}
-body.is-pdf .card-kicker { display: block; margin-bottom: 2px; }
-body.is-pdf .card strong { font-size: 16px; margin-bottom: 2px; }
-body.is-pdf .facts { margin: 2px 0 0; }
-body.is-pdf .facts dt,
-body.is-pdf .facts dd { padding: 4px 0; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
