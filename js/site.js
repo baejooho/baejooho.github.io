@@ -140,10 +140,7 @@
   var printBtn = document.querySelector("#save-pdf");
   if (printBtn) {
     printBtn.addEventListener("click", function () {
-      if (typeof html2pdf === "undefined") {
-        window.print();
-        return;
-      }
+      if (typeof html2pdf === "undefined") return;
       var target = document.querySelector("main");
       if (!target) return;
 
@@ -152,7 +149,7 @@
       printBtn.disabled = true;
 
       var opt = {
-        margin: [12, 12, 16, 12],
+        margin: [12, 12, 12, 12],
         filename: "배주호_기술영업_포트폴리오.pdf",
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, logging: false },
@@ -160,47 +157,25 @@
         pagebreak: { mode: ["css", "legacy"], avoid: [".project", "#about", "#skills"] }
       };
 
-      function footerImage() {
-        var canvas = document.createElement("canvas");
-        canvas.width = 1200;
-        canvas.height = 48;
-        var ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#64748b";
-        ctx.font = "22px Pretendard, Malgun Gothic, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("배주호 기술영업 포토폴리오", canvas.width / 2, canvas.height / 2);
-        return canvas.toDataURL("image/png");
-      }
-
       html2pdf()
         .set(opt)
         .from(target)
         .toPdf()
         .get("pdf")
         .then(function (pdf) {
-          var img = footerImage();
-          var total = pdf.internal.getNumberOfPages();
-          var pageW = pdf.internal.pageSize.getWidth();
-          var pageH = pdf.internal.pageSize.getHeight();
-          for (var i = 1; i <= total; i++) {
-            pdf.setPage(i);
-            pdf.addImage(img, "PNG", 0, pageH - 10, pageW, 6);
-          }
+          pdf.setProperties({
+            title: "배주호 기술영업 포토폴리오",
+            subject: "IT 기술영업 포트폴리오",
+            author: "배주호",
+            creator: "배주호",
+            keywords: ""
+          });
         })
         .save()
-        .then(function () {
+        .finally(function () {
           document.body.classList.remove("is-pdf");
           printBtn.disabled = false;
           window.dispatchEvent(new Event("afterprint"));
-        })
-        .catch(function () {
-          document.body.classList.remove("is-pdf");
-          printBtn.disabled = false;
-          window.dispatchEvent(new Event("afterprint"));
-          window.print();
         });
     });
   }
