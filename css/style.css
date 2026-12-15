@@ -262,6 +262,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .card-grid { display: block; }
   .project { break-inside: avoid; margin: 0 0 18px; }
   .project > .card-detail { display: block !important; }
+  .card-detail > p { display: none !important; }
   .card {
     min-height: 0;
     border: 0;
