@@ -166,11 +166,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 
 .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.project { min-width: 0; }
+.project > .card-detail { display: none; }
 .card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+  width: 100%;
   text-align: left;
   font: inherit;
   color: var(--body);
@@ -254,9 +257,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 
 @media print {
-  .top, .hero-actions, .modal, .nav-pdf, .card-kicker, .caret { display: none !important; }
+  .top, .hero-actions, .modal, .nav-pdf, .card-kicker, .caret, .screen-only { display: none !important; }
   .typed { white-space: normal; }
-  .card, .flow li, .say p, .who div { break-inside: avoid; }
+  .card-grid { display: block; }
+  .project { break-inside: avoid; margin: 0 0 18px; }
+  .project > .card-detail { display: block !important; }
+  .card {
+    min-height: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: default;
+  }
+  .flow li, .say p, .who div { break-inside: avoid; }
   body { color: #000; }
   a { text-decoration: none; }
   .band { padding: 24px 0; }

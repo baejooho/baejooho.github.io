@@ -149,11 +149,11 @@
   var lastFocus = null;
 
   function openModal(card) {
-    var tpl = card.querySelector("template");
-    if (!tpl) return;
+    var detail = card.parentElement && card.parentElement.querySelector(".card-detail");
+    if (!detail) return;
     lastFocus = document.activeElement;
     title.textContent = card.getAttribute("data-title") || "";
-    body.replaceChildren(tpl.content.cloneNode(true));
+    body.replaceChildren(detail.cloneNode(true));
     modal.hidden = false;
     document.body.classList.add("modal-open");
     panel.focus();

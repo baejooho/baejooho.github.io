@@ -99,14 +99,16 @@
     <section class="wrap band" id="projects">
       <div class="section-head">
         <h2>프로젝트</h2>
-        <p>누구의 문제를 어떻게 정리해 설명했는지 적었습니다. 카드를 누르면 자세히 봅니다.</p>
+        <p class="screen-only">누구의 문제를 어떻게 정리해 설명했는지 적었습니다. 카드를 누르면 자세히 봅니다.</p>
       </div>
       <div class="card-grid">
-        <button type="button" class="card" data-modal data-title="늘봄">
-          <span class="card-kicker">팀 · 2026.09–11 · Flutter</span>
-          <strong>늘봄</strong>
-          <span>요양 인력이 여러 어르신을 볼 때, 누구 상태를 먼저 봐야 하는지 역할별로 나뉩니다.</span>
-          <template>
+        <article class="project">
+          <button type="button" class="card" data-modal data-title="늘봄">
+            <span class="card-kicker">팀 · 2026.09–11 · Flutter</span>
+            <strong>늘봄</strong>
+            <span>요양 인력이 여러 어르신을 볼 때, 누구 상태를 먼저 봐야 하는지 역할별로 나뉩니다.</span>
+          </button>
+          <div class="card-detail">
             <dl class="facts">
               <dt>상황</dt>
               <dd>한 사람이 여러 어르신을 보는데, 상태와 복약, 이상 징후가 한눈에 안 들어옵니다.</dd>
@@ -116,13 +118,15 @@
               <dd>어르신은 글자와 색을 단순하게, 보호자는 판단에 필요한 요약만 봅니다.</dd>
             </dl>
             <p><a href="https://github.com/baejooho/elder-care-app-2026">코드 보기</a></p>
-          </template>
-        </button>
-        <button type="button" class="card" data-modal data-title="SHINGU CLUB">
-          <span class="card-kicker">개인 · 2025.09–12 · Next.js, Firebase</span>
-          <strong>SHINGU CLUB</strong>
-          <span>학생은 가입이 어디까지 됐는지 알고, 회장은 승인을 한곳에서 처리합니다.</span>
-          <template>
+          </div>
+        </article>
+        <article class="project">
+          <button type="button" class="card" data-modal data-title="SHINGU CLUB">
+            <span class="card-kicker">개인 · 2025.09–12 · Next.js, Firebase</span>
+            <strong>SHINGU CLUB</strong>
+            <span>학생은 가입이 어디까지 됐는지 알고, 회장은 승인을 한곳에서 처리합니다.</span>
+          </button>
+          <div class="card-detail">
             <dl class="facts">
               <dt>상황</dt>
               <dd>목록, 가입, 승인이 따로 있으면 학생은 신청이 어디까지 됐는지 모르고, 회장은 승인을 모아 보기 어렵습니다.</dd>
@@ -132,13 +136,15 @@
               <dd>학생은 가입 전·대기·회원 상태를 보고, 회장은 승인을 그 화면에서 처리합니다.</dd>
             </dl>
             <p><a href="https://github.com/baejooho/SHINGUCLUB">코드 보기</a></p>
-          </template>
-        </button>
-        <button type="button" class="card" data-modal data-title="FitLog AI">
-          <span class="card-kicker">개인 · 2025.09–11 · Node.js, Gemini API</span>
-          <strong>FitLog AI</strong>
-          <span>이번 주 조건과 무게 기록이 다음 주 루틴에 반영됩니다.</span>
-          <template>
+          </div>
+        </article>
+        <article class="project">
+          <button type="button" class="card" data-modal data-title="FitLog AI">
+            <span class="card-kicker">개인 · 2025.09–11 · Node.js, Gemini API</span>
+            <strong>FitLog AI</strong>
+            <span>이번 주 조건과 무게 기록이 다음 주 루틴에 반영됩니다.</span>
+          </button>
+          <div class="card-detail">
             <dl class="facts">
               <dt>상황</dt>
               <dd>매주 루틴을 다시 찾으면, 지난 무게와 몸 상태 조건이 빠집니다.</dd>
@@ -148,8 +154,8 @@
               <dd>한 번 추천으로 끝나지 않고, 조건과 기록한 무게가 다음 주 루틴에 남습니다.</dd>
             </dl>
             <p><a href="https://baejooho.github.io/fit-logAI/">발표 자료</a> · <a href="https://github.com/baejooho/fit-logAI">코드 보기</a></p>
-          </template>
-        </button>
+          </div>
+        </article>
       </div>
     </section>
 
