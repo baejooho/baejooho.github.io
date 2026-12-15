@@ -238,7 +238,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 @media print {
   @page { margin: 12mm; }
-  .top, .hero-actions, .modal, .nav-pdf, .caret, .screen-only, #skills, #contact, .site-footer { display: none !important; }
+  .top, .hero-actions, .modal, .nav-pdf, .caret, .screen-only, .site-footer { display: none !important; }
   .typed { white-space: normal; }
   .hero { padding: 0 0 8px; }
   .eyebrow { margin-bottom: 8px; font-size: 16px; }
