@@ -57,33 +57,64 @@
   }
 
   var idx = 0, states = [], pos = 0;
+  var timerId = 0;
+  var printing = false;
+  var caret = document.querySelector(".caret");
+
+  function later(fn, ms) {
+    clearTimeout(timerId);
+    if (printing) return;
+    timerId = setTimeout(fn, ms);
+  }
 
   function typeStep() {
+    if (printing) return;
     el.textContent = states[pos];
     if (pos < states.length - 1) {
       pos++;
-      setTimeout(typeStep, 120);
+      later(typeStep, 120);
     } else {
-      setTimeout(deleteStep, 1700);
+      later(deleteStep, 1700);
     }
   }
 
   function deleteStep() {
+    if (printing) return;
     if (pos > 0) {
       pos--;
       el.textContent = states[pos];
-      setTimeout(deleteStep, 60);
+      later(deleteStep, 60);
     } else {
       idx = (idx + 1) % phrases.length;
-      setTimeout(run, 380);
+      later(run, 380);
     }
   }
 
   function run() {
+    if (printing) return;
     states = buildStates(phrases[idx]);
     pos = 0;
     typeStep();
   }
+
+  function freezeForPrint() {
+    printing = true;
+    clearTimeout(timerId);
+    el.textContent = phrases[0];
+    if (caret) caret.style.visibility = "hidden";
+    if (heading) heading.style.minHeight = "";
+  }
+
+  function resumeAfterPrint() {
+    if (!printing) return;
+    printing = false;
+    if (caret) caret.style.visibility = "";
+    measure();
+    run();
+  }
+
+  window.addEventListener("beforeprint", freezeForPrint);
+  window.addEventListener("afterprint", resumeAfterPrint);
 
   function start() {
     measure();

@@ -254,7 +254,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 
 @media print {
-  .top, .hero-actions, .modal, .nav-pdf, .card-kicker { display: none !important; }
+  .top, .hero-actions, .modal, .nav-pdf, .card-kicker, .caret { display: none !important; }
+  .typed { white-space: normal; }
   .card, .flow li, .say p, .who div { break-inside: avoid; }
   body { color: #000; }
   a { text-decoration: none; }
