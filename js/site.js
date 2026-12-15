@@ -139,7 +139,12 @@
   var modal = document.querySelector("#project-modal");
   var printBtn = document.querySelector("#save-pdf");
   if (printBtn) {
-    printBtn.addEventListener("click", function () { window.print(); });
+    printBtn.addEventListener("click", function () {
+      var ok = window.confirm(
+        "인쇄 창에서 '설정 더보기'를 연 뒤\n'머리글 및 바닥글' 체크를 해제해 주세요.\n\n날짜와 파일 경로가 PDF에 안 들어갑니다."
+      );
+      if (ok) window.print();
+    });
   }
   if (!modal) return;
 

@@ -237,7 +237,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 
 @media print {
-  @page { margin: 12mm; }
+  @page {
+    margin: 12mm;
+    @top-left { content: none; }
+    @top-center { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
   .top, .hero-actions, .modal, .nav-pdf, .caret, .screen-only, .site-footer { display: none !important; }
   .typed { white-space: normal; }
   .hero { padding: 0 0 8px; }
