@@ -195,12 +195,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .flow li { background: var(--soft); border: 1px solid var(--line); padding: 16px; color: var(--ink); }
 .flow span { display: block; color: var(--accent); font-size: 12px; font-weight: 800; margin-bottom: 6px; }
 
-.compare { width: 100%; border-collapse: collapse; font-size: 15px; }
-.compare caption { text-align: left; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
-.compare th, .compare td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.compare thead th { color: var(--sub); font-size: 13px; font-weight: 700; }
-.compare tbody th { width: 72px; color: var(--ink); }
-
 .say { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .say p { margin: 0; border: 1px solid var(--line); padding: 16px; }
 .say p:last-child { border-color: var(--accent); background: var(--accent-soft); }
