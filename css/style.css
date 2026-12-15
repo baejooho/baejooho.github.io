@@ -237,28 +237,36 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 
 @media print {
-  @page { margin: 14mm; }
+  @page { margin: 12mm; }
   .top, .hero-actions, .modal, .nav-pdf, .caret, .screen-only { display: none !important; }
   .typed { white-space: normal; }
-  .hero { padding: 0 0 10px; }
-  .eyebrow { margin-bottom: 10px; font-size: 18px; }
-  .type-xl { font-size: 26px; line-height: 1.25; margin-bottom: 10px; }
-  .type-sub { font-size: 13px; }
-  .cap-grid { margin-top: 14px; }
-  .cap-grid li { padding: 12px 14px 12px 0; }
-  .cap-grid strong, .card strong { font-size: 16px; }
-  .band { padding: 14px 0; }
+  .hero { padding: 0 0 8px; }
+  .eyebrow { margin-bottom: 8px; font-size: 16px; }
+  .type-xl { font-size: 24px; line-height: 1.22; margin-bottom: 8px; }
+  .type-sub { font-size: 12px; margin: 0; }
+  .cap-grid { margin-top: 10px; }
+  .cap-grid li { padding: 10px 12px 10px 0; }
+  .cap-grid strong { font-size: 15px; margin-bottom: 4px; }
+  .cap-no { margin-bottom: 4px; }
+  .section-head { margin-bottom: 12px; }
+  .section-head h2 { font-size: 20px; margin-bottom: 4px; }
+  .band { padding: 12px 0; }
   #about { break-inside: avoid; }
-  #projects { break-before: page; }
+  .split { gap: 12px; }
+  .split h3 { margin-bottom: 6px; }
+  .split ul { margin: 0; padding-left: 18px; }
+  .split li { margin-bottom: 4px; }
+  .badges { margin: 0 0 10px; }
   .card-grid { display: block; }
   .project {
     break-inside: avoid;
-    margin: 0 0 22px;
-    padding: 0 0 18px;
-    border-bottom: 1px solid #cbd5e1;
+    margin: 0 0 14px;
+    padding: 10px 0 12px;
+    border-top: 1px solid #cbd5e1;
   }
-  .project:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
-  .project > .card-detail { display: block !important; margin-top: 8px; }
+  .project:first-child { border-top: 0; padding-top: 0; }
+  .project:last-child { margin-bottom: 0; padding-bottom: 0; }
+  .project > .card-detail { display: block !important; margin-top: 6px; }
   .card-detail > p { display: none !important; }
   .card {
     min-height: 0;
@@ -266,10 +274,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     padding: 0;
     background: none;
     cursor: default;
+    gap: 2px;
   }
-  .card-kicker { display: block; margin-bottom: 4px; }
-  .card strong { font-size: 18px; margin-bottom: 4px; }
-  .facts { margin: 4px 0 0; }
+  .card-kicker { display: block; margin-bottom: 2px; }
+  .card strong { font-size: 16px; margin-bottom: 2px; }
+  .facts { margin: 2px 0 0; }
+  .facts dt, .facts dd { padding: 4px 0; }
   body { color: #000; }
   a { text-decoration: none; }
 }
